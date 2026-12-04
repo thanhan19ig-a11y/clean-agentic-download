@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://thanhan19ig-a11y.github.io/clean-agentic-download/sitemap.xml
