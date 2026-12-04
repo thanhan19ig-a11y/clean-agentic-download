@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chính sách bảo mật — Clean Agentic</title>
+  <meta name="description" content="Clean Agentic xử lý dữ liệu của bạn thế nào: API key lưu ở đâu, file quét có được gửi đi không, và bạn có quyền gì.">
+  <meta name="theme-color" content="#141320">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Chính sách bảo mật — Clean Agentic">
+  <meta property="og:description" content="Dữ liệu của bạn ở lại trên máy bạn. Đây là chi tiết đầy đủ.">
+  <meta property="og:locale" content="vi_VN">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="backdrop" aria-hidden="true"></div>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <header class="site-header" id="top">
+    <div class="shell header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 4.6L18.5 9l-4.6 1.9L12 15.5l-1.9-4.6L5.5 9l4.6-1.4L12 3z"/></svg>
+        </span>
+        <span class="brand-name">Clean Agentic</span>
+      </a>
+      <nav class="site-nav" id="siteNav" aria-label="Điều hướng chính">
+        <a href="index.html#features">Tính năng</a>
+        <a href="index.html#product">Giao diện</a>
+        <a href="index.html#security">Bảo mật</a>
+        <a href="index.html#faq">FAQ</a>
+        <a class="btn primary nav-cta" href="index.html#download">Tải .exe</a>
+      </nav>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="siteNav" aria-label="Mở menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main class="section shell">
+    <div class="section-head">
+      <p class="eyebrow">Pháp lý</p>
+      <h1>Chính sách bảo mật</h1>
+      <p>Chính sách này mô tả Clean Agentic xử lý dữ liệu của bạn như thế nào. Viết bằng tiếng Việt và theo nguyên tắc: nói thật, không giấu gì.</p>
+    </div>
+
+    <div class="legal">
+      <div class="legal-meta">
+        <span>Cập nhật lần cuối: 01/12/2026</span>
+        <span>Phiên bản: 1.00.00</span>
+      </div>
+
+      <section class="legal-block">
+        <h2>1. Tình trạng hiện tại</h2>
+        <p>Ứng dụng desktop đã đóng gói thành file cài đặt <code>.exe</code>, nhưng chưa được phát hành công khai. Ở trạng thái này:</p>
+        <ul>
+          <li>Trang này không dùng cookie, không có công cụ theo dõi, không thu thập dữ liệu nào.</li>
+          <li>Trang không có biểu mẫu gửi thông tin đi nơi khác, và cũng không có mục liên hệ.</li>
+          <li>Không có request mạng nào được gửi từ trang ra ngoài máy của bạn.</li>
+        </ul>
+      </section>
+
+      <section class="legal-block">
+        <h2>2. Dữ liệu khi bạn dùng ứng dụng</h2>
+        <p>Ứng dụng xử lý các loại dữ liệu sau trên máy của bạn:</p>
+        <ul>
+          <li><strong>Cấu hình kết nối:</strong> Base URL, tên model và API key bạn nhập. Chúng được lưu cục bộ trong thư mục dữ liệu ứng dụng, để bạn không phải nhập lại mỗi lần mở app.</li>
+          <li><strong>Kết quả quét rác:</strong> danh sách thư mục rác, dung lượng và số mục tìm thấy. Dữ liệu này chỉ tồn tại trong bộ nhớ của app khi đang chạy.</li>
+          <li><strong>Lựa chọn dọn và nhật ký hiển thị:</strong> app ghi tạm những dòng thông báo trong khung nhật ký của giao diện. Những dòng này chỉ nằm trong bộ nhớ, mất khi bạn đóng app, và không được ghi ra đĩa.</li>
+        </ul>
+      </section>
+
+      <section class="legal-block">
+        <h2>3. API key của bạn</h2>
+        <ul>
+          <li>API key chỉ nằm trên máy bạn. Clean Agentic không có máy chủ trung gian, không thu thập, không bán, không chia sẻ và không hiển thị key của bạn ở bất kỳ đâu.</li>
+          <li>Key được gửi tới nhà cung cấp AI mà bạn tự chỉ định, theo đúng địa chỉ Base URL bạn nhập, để thực hiện yêu cầu chat. Đó là giao dịch giữa máy bạn và nhà cung cấp đó, không đi qua bất kỳ bên thứ ba nào của Clean Agentic.</li>
+          <li>Chúng tôi khuyên bạn dùng key có hạn mức và quyền giới hạn, và gỡ key nếu máy bị mất quyền kiểm soát.</li>
+        </ul>
+      </section>
+
+      <section class="legal-block">
+        <h2>4. Nội dung gửi tới nhà cung cấp AI</h2>
+        <p>Để agent trả lời, ứng dụng gửi lên nhà cung cấp AI các nội dung sau:</p>
+        <ul>
+          <li>Nội dung tin nhắn bạn gõ.</li>
+          <li>Tóm tắt kết quả quét: tên nhóm rác, dung lượng, đường dẫn và số lượng file. Tệp nhị phân không gửi nội dung lên.</li>
+          <li>Khi bạn yêu cầu agent xem một tệp văn bản, tối đa 600 ký tự đầu của tệp đó cũng được gửi tới nhà cung cấp AI bạn chọn. Agent chỉ đọc khi bạn hỏi.</li>
+          <li>Lịch sử hội thoại trong cuộn chat hiện tại, để agent nhớ ngữ cảnh.</li>
+        </ul>
+        <p>Chính sách lưu trữ phía nhà cung cấp AI là trách nhiệm của họ, và bạn nên đọc trước khi dùng. Trong bản đầu, khi bạn dọn bằng cách bấm trực tiếp trên dashboard thì không có nội dung nào được gửi đi cả, chỉ khi bạn chat với agent thì mới có.</p>
+      </section>
+
+      <section class="legal-block">
+        <h2>5. Đo lường và thống kê</h2>
+        <p>Ứng dụng không có telemetry, không đếm lượt dùng, không gửi số liệu ẩn danh về đâu cả. Số liệu trên dashboard là thống kê cục bộ, tính từ dữ liệu trên máy bạn và hiển thị ngay trong app.</p>
+      </section>
+
+      <section class="legal-block">
+        <h2>6. Quyền của bạn</h2>
+        <ul>
+          <li>Xóa toàn bộ cấu hình: gỡ app khỏi máy KHÔNG tự xoá thư mục dữ liệu. Nếu muốn dọn hẳn, xoá thủ công thư mục <code>%APPDATA%\Clean Agentic</code> trên máy bạn.</li>
+          <li>Kiểm soát việc xóa file: app luôn xem trước danh sách trước khi dọn, và không tự xóa khi bạn chưa đồng ý.</li>
+          <li>Không dùng app: Clean Agentic không cần tài khoản, nên không có gì để xóa khỏi phía máy chủ.</li>
+        </ul>
+      </section>
+
+      <section class="legal-block">
+        <h2>7. Thay đổi chính sách</h2>
+        <p>Khi chính sách này thay đổi, mốc cập nhật ở đầu trang cũng thay đổi theo. Mọi thay đổi so với bản hiện tại sẽ được ghi rõ trong mục này.</p>
+      </section>
+
+      <section class="legal-block">
+        <h2>8. Kênh liên hệ</h2>
+        <p>Kênh liên hệ công khai sẽ được công bố kèm bản phát hành ứng dụng. Trước đó, bạn có thể theo dõi tiến độ trên trang giới thiệu.</p>
+      </section>
+    </div>
+
+    <a class="btn ghost" href="index.html">← Quay lại trang giới thiệu</a>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell footer-bottom">
+      <span>© <span id="year">2026</span> Clean Agentic</span>
+      <span class="version-badge">v1.00.00</span>
+      <span><a href="index.html">Trang giới thiệu</a></span>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

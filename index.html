@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Clean Agentic — Dọn rác bằng AI agent, không cần tự làm</title>
+  <meta name="description" content="Clean Agentic quét rác trên máy Windows, để AI agent phân loại và đề xuất dọn dẹp bằng tiếng Việt. Bạn chỉ cần nhìn số liệu và bấm một nút.">
+  <meta name="theme-color" content="#141320">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Clean Agentic — Dọn rác bằng AI agent">
+  <meta property="og:description" content="Ổ cứng sạch mà không cần tự tay dọn. Agent đọc kết quả quét và dọn đúng ý bạn.">
+  <meta property="og:locale" content="vi_VN">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <noscript><style>.faq-body{max-height:none !important;opacity:1 !important}</style></noscript>
+</head>
+<body>
+  <div class="backdrop" aria-hidden="true"></div>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <header class="site-header" id="top">
+    <div class="shell header-inner">
+      <a class="brand" href="#top">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 4.6L18.5 9l-4.6 1.9L12 15.5l-1.9-4.6L5.5 9l4.6-1.4L12 3z"/><path d="M18 15.5l.9 2.1 2.1.9-2.1.9-.9 2.1-.9-2.1-2.1-.9 2.1-.9.9-2.1z"/></svg>
+        </span>
+        <span class="brand-name">Clean Agentic</span>
+      </a>
+      <nav class="site-nav" id="siteNav" aria-label="Điều hướng chính">
+        <a href="#features">Tính năng</a>
+        <a href="#product">Giao diện</a>
+        <a href="#how">Cách dùng</a>
+        <a href="#security">Bảo mật</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="siteNav" aria-label="Mở menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero shell">
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <p class="badge">
+            <span class="badge-dot" aria-hidden="true"></span>
+            Bản dùng thử dành cho Windows
+          </p>
+          <h1 class="hero-title">
+            Ổ cứng sạch,<br>
+            <span class="gradient-text">không cần bạn động tay</span>
+          </h1>
+          <p class="hero-text">
+            Clean Agentic quét ổ cứng, đọc kết quả rồi dọn đúng ý bạn bằng tiếng Việt.
+            Bạn không cần biết rác nằm ở đâu, chỉ cần nói một câu.
+          </p>
+          <div class="hero-actions">
+            <a class="btn primary big" href="#download">Tải Clean Agentic</a>
+            <a class="btn ghost big" href="#product">Xem giao diện</a>
+          </div>
+          <p class="hero-note">Phiên bản 1.00.00 · Windows 10 và 11 · Không cần đăng nhập, không cần đăng ký · Dùng API key của riêng bạn</p>
+        </div>
+
+        <aside class="hero-steps" id="heroSteps" aria-label="Ba bước thiết lập">
+          <p class="eyebrow">Thiết lập</p>
+          <ol class="step-list">
+            <li class="step-item">
+              <span class="step-num">1</span>
+              <div>
+                <h3>Cài app</h3>
+                <p>Tải file cài đặt, chạy một lần là xong.</p>
+              </div>
+            </li>
+            <li class="step-item">
+              <span class="step-num">2</span>
+              <div>
+                <h3>Dán API key</h3>
+                <p>Base URL và API key của bạn, lưu ngay trên máy.</p>
+              </div>
+            </li>
+            <li class="step-item">
+              <span class="step-num">3</span>
+              <div>
+                <h3>Nói một câu</h3>
+                <p>"Quét giúp tôi xem có gì dọn được" là đủ.</p>
+              </div>
+            </li>
+          </ol>
+        </aside>
+      </div>
+
+      <div class="cinema" id="cinema">
+        <div class="stage" id="stage">
+          <div class="glow glow-a"></div>
+          <div class="glow glow-b"></div>
+
+          <div class="cloud cloud-1" data-cloud="1"></div>
+          <div class="cloud cloud-2" data-cloud="2"></div>
+          <div class="cloud cloud-3" data-cloud="3"></div>
+
+          <div class="floor"></div>
+
+          <img class="actor" id="actor" src="assets/app-logo.svg" alt="Logo Clean Agentic" width="72" height="72">
+
+          <button class="replay" id="replay" type="button" aria-label="Xem lại cảnh">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 5v6h-6"/></svg>
+            Xem lại
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="strip shell" aria-label="Thông số nổi bật">
+      <div class="strip-item">
+        <strong>10</strong>
+        <span>Nhóm rác và Thùng rác quét mỗi lượt</span>
+      </div>
+      <div class="strip-item">
+        <strong>27</strong>
+        <span>Tool agent gọi được</span>
+      </div>
+      <div class="strip-item">
+        <strong>10</strong>
+        <span>Tool chạy bằng Rust</span>
+      </div>
+      <div class="strip-item">
+        <strong>0</strong>
+        <span>Telemetry gửi ra ngoài</span>
+      </div>
+    </section>
+
+    <section class="section shell" id="download">
+      <div class="download-layout">
+        <div class="download-visual" id="product">
+          <div class="app-logo">
+            <img class="app-logo-image" src="assets/app-logo.svg" alt="Logo Clean Agentic" width="56" height="56">
+            <span class="app-logo-text">
+              Clean Agentic
+              <span class="app-logo-version">Phiên bản 1.00.00</span>
+            </span>
+          </div>
+          <div class="app-shot">
+            <img src="assets/app-screenshot.png" alt="Giao diện Clean Agentic đang quét rác trên máy" loading="lazy">
+            <span class="app-shot-tag">Ảnh chụp từ bản 1.00.00</span>
+          </div>
+        </div>
+        <div class="download-panel">
+          <p class="eyebrow eyebrow-brand">
+            <svg class="eyebrow-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M3 5.6l7.6-1.05v7.25H3zM11.9 4.4L21 3.2v8.6h-9.1zM3 12.9h7.6v7.25L3 19.1zM11.9 12.9H21v8.9l-9.1-1.3z"/>
+            </svg>
+            Tải dành cho Windows
+          </p>
+          <h2>Tải Clean Agentic v1.00.00</h2>
+          <p>Một file cài đặt cho Windows. Không cần đăng nhập, không cần tạo tài khoản, không cần cài thêm công cụ nào.</p>
+          <a class="btn primary big" href="https://github.com/thanhan19ig-a11y/clean-agentic-download/releases/latest/download/Clean-Agentic-Setup-1.00.00.exe">
+            <svg class="btn-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M3 5.6l7.6-1.05v7.25H3zM11.9 4.4L21 3.2v8.6h-9.1zM3 12.9h7.6v7.25L3 19.1zM11.9 12.9H21v8.9l-9.1-1.3z"/>
+            </svg>
+            Tải dành cho Windows
+          </a>
+          <p class="note">Bản 1.00.00 beta · Windows 10/11 64-bit · khoảng 82 MB · chưa ký số nên Windows có thể hỏi xác nhận</p>
+          <ul class="download-facts">
+            <li><span>Hệ điều hành</span><b>Windows 10 và 11, 64-bit</b></li>
+            <li><span>Dung lượng trống cần</span><b>Khoảng 200 MB</b></li>
+            <li><span>Cần tài khoản</span><b>Không</b></li>
+            <li><span>Cần gì để dùng AI</span><b>API key của nhà cung cấp bạn chọn</b></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section shell" id="features">
+      <div class="section-head">
+        <p class="eyebrow">Tính năng</p>
+        <h2>Làm hết phần việc bẩn, giữ lại phần thú vị</h2>
+        <p>Clean Agentic không phải thêm một app dọn rác nữa. Nó tách việc quét và việc ra quyết định, rồi để AI agent điều khiển cả hai.</p>
+      </div>
+      <div class="feature-grid">
+        <article class="card">
+          <span class="card-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4.3-4.3"/></svg>
+          </span>
+          <h3>Quét sâu, không bỏ sót</h3>
+          <p>Quét thư mục tạm, cache trình duyệt, cache Windows Update, cache thumbnail và Thùng rác trong một lượt. Mỗi nhóm đều có sẵn dung lượng và số mục trước khi bạn đồng ý dọn.</p>
+        </article>
+        <article class="card">
+          <span class="card-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 4v5c0 4.4-2.9 8.3-7 9.5C7.9 20.3 5 16.4 5 12V7l7-4z"/><path d="M9.5 12l1.8 1.8L15 10"/></svg>
+          </span>
+          <h3>Xem trước trước khi xóa</h3>
+          <p>Luôn có danh sách và tổng dung lượng trước mỗi lần dọn. Không có xóa âm thầm.</p>
+        </article>
+        <article class="card">
+          <span class="card-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-3.2-6.4"/><path d="M20 4v4h-4"/></svg>
+          </span>
+          <h3>Agent đọc hiểu kết quả</h3>
+          <p>Agent nhìn danh sách rác thật rồi tự đề xuất cách dọn, giải thích bằng ngôn ngữ bạn đang dùng.</p>
+        </article>
+        <article class="card">
+          <span class="card-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H7l-3 3V5z"/><path d="M8 9h8M8 12.5h5"/></svg>
+          </span>
+          <h3>Chat như nhắn tin</h3>
+          <p>"Dọn file mình tải về hôm qua" là đủ. Agent tự tìm, tự đếm, tự đề xuất.</p>
+        </article>
+        <article class="card">
+          <span class="card-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/><path d="M12 14v2.5"/></svg>
+          </span>
+          <h3>Key của bạn, máy của bạn</h3>
+          <p>Chỉ cần nhập Base URL và API key của bạn. Key lưu cục bộ, không qua máy chủ trung gian.</p>
+        </article>
+        <article class="card">
+          <span class="card-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l5-5 4 4 6-7"/><path d="M15 9h4v4"/></svg>
+          </span>
+          <h3>Thống kê dễ hiểu</h3>
+          <p>Biết rõ đã dọn được bao nhiêu, ổ cứng còn trống bao nhiêu, và rác đang nằm ở đâu.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section shell" id="how">
+      <div class="section-head">
+        <p class="eyebrow">Cách dùng</p>
+        <h2>Ba bước là xong</h2>
+      </div>
+      <ol class="steps">
+        <li class="step">
+          <span class="step-num">1</span>
+          <h3>Cài app</h3>
+          <p>Tải file cài đặt, chạy một lần là xong. Không cần tạo tài khoản.</p>
+        </li>
+        <li class="step">
+          <span class="step-num">2</span>
+          <h3>Dán API key</h3>
+          <p>Nhập Base URL và API key của bạn. Key được lưu ngay trên máy bạn.</p>
+        </li>
+        <li class="step">
+          <span class="step-num">3</span>
+          <h3>Nói một câu</h3>
+          <p>"Quét giúp tôi xem có gì dọn được" là đủ phần còn lại.</p>
+        </li>
+      </ol>
+    </section>
+
+    <section class="section shell" id="security">
+      <div class="security-panel">
+        <div class="security-text">
+          <p class="eyebrow">Bảo mật</p>
+          <h2>Chỉ mở cửa cho đúng một người: bạn</h2>
+          <p>Clean Agentic không có máy chủ trung gian. Mọi thứ chạy trên máy bạn, từ quét file đến câu lệnh gửi cho AI.</p>
+          <ul class="check-list">
+            <li>
+              <span class="check" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg>
+              </span>
+              API key lưu cục bộ, không gửi lên máy chủ của Clean Agentic
+            </li>
+            <li>
+              <span class="check" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg>
+              </span>
+              Tương thích chuẩn OpenAI: dùng được OpenAI, DeepSeek, OpenRouter, LM Studio
+            </li>
+            <li>
+              <span class="check" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg>
+              </span>
+              Không tự động xóa file khi bạn chưa xem danh sách
+            </li>
+            <li>
+              <span class="check" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg>
+              </span>
+              Không thu thập telemetry, không tải tệp của bạn lên máy chủ nào
+            </li>
+          </ul>
+        </div>
+        <div class="security-card">
+          <h3>Chỉ cần hai ô này</h3>
+          <label for="apiUrl">Base URL</label>
+          <div class="fake-input">https://api.openai.com/v1</div>
+          <label for="apiKey">API key</label>
+          <div class="fake-input fake-secret">sk-••••••••••••••••••••</div>
+          <p class="security-note">Đây là mô phỏng giao diện. App thật lưu cục bộ; khi bạn chat, nội dung bạn gõ và tóm tắt kết quả quét mới được gửi tới nhà cung cấp AI bạn chọn.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section shell" id="faq">
+      <div class="section-head">
+        <p class="eyebrow">Câu hỏi thường gặp</p>
+        <h2>Thắc mắc trước khi tải</h2>
+      </div>
+      <div class="faq-list">
+        <details class="faq">
+          <summary>Tôi có cần tạo tài khoản không?</summary>
+          <div class="faq-body"><p>Không. Tải về, cài đặt, mở app là dùng được. Tài khoản chỉ phát sinh khi bạn tự đăng ký ở nhà cung cấp AI mà bạn dùng.</p></div>
+        </details>
+        <details class="faq">
+          <summary>Dùng API key của ai?</summary>
+          <div class="faq-body"><p>Bất kỳ nhà cung cấp nào theo chuẩn OpenAI: OpenAI, DeepSeek, OpenRouter, Gemini qua gateway, hay LM Studio chạy cục bộ trên máy bạn.</p></div>
+        </details>
+        <details class="faq">
+          <summary>App có tự xóa file không?</summary>
+          <div class="faq-body"><p>Không. App luôn quét trước, hiện danh sách và tổng dung lượng, rồi mới chờ bạn đồng ý. Bạn cũng có thể yêu cầu agent chỉ dọn một nhóm cụ thể.</p></div>
+        </details>
+        <details class="faq">
+          <summary>Xóa nhầm thì sao?</summary>
+          <div class="faq-body"><p>App đưa file vào Thùng rác bằng API của Windows, nên vẫn khôi phục được. Hai ngoại lệ: file quá lớn so với hạn mức Thùng rác, hoặc ổ không có Thùng rác — Windows sẽ xoá thẳng. Vì vậy app luôn hỏi xác nhận trước khi dọn, và chỉ dọn khi bạn đồng ý.</p></div>
+        </details>
+        <details class="faq">
+          <summary>Chạy được trên máy nào?</summary>
+          <div class="faq-body"><p>Windows 10 và Windows 11, bản 64-bit. Yêu cầu dung lượng trống khoảng 200 MB cho bản cài đặt.</p></div>
+        </details>
+        <details class="faq">
+          <summary>Agent dùng nhiều token không?</summary>
+          <div class="faq-body"><p>Agent chỉ gọi API khi bạn chat hoặc yêu cầu quét. Các lượt quét ổ cứng chạy cục bộ, không tiêu token nào.</p></div>
+        </details>
+      </div>
+    </section>
+
+    <section class="section shell" id="launch">
+      <div class="section-head">
+        <p class="eyebrow">Ra mắt</p>
+        <h2>Lộ trình ra mắt</h2>
+        <p>Clean Agentic được làm theo từng giai đoạn, mỗi giai đoạn đều chạy được thật trước khi sang giai đoạn sau. Bản beta 1.00.00 đã có sẵn để tải và dùng thử.</p>
+      </div>
+      <ol class="timeline">
+        <li class="milestone is-done">
+          <span class="milestone-dot" aria-hidden="true"></span>
+          <div class="milestone-body">
+            <span class="milestone-tag">Đã xong</span>
+            <h3>Trang giới thiệu</h3>
+            <p>Giới thiệu sản phẩm, giao diện dự kiến và nguyên tắc bảo mật. Đây là nơi duy nhất mọi thứ được công khai trước khi có bản cài.</p>
+          </div>
+        </li>
+        <li class="milestone is-done">
+          <span class="milestone-dot" aria-hidden="true"></span>
+          <div class="milestone-body">
+            <span class="milestone-tag">Đã có</span>
+            <h3>Bản beta 1.00.00</h3>
+            <p>Ứng dụng desktop cho Windows, đóng gói thành file cài <code>.exe</code>. Tải về, chạy một lần là dùng được. <a href="https://github.com/thanhan19ig-a11y/clean-agentic-download/releases/latest">Xem bản phát hành</a>.</p>
+          </div>
+        </li>
+        <li class="milestone">
+          <span class="milestone-dot" aria-hidden="true"></span>
+          <div class="milestone-body">
+            <span class="milestone-tag">Kế tiếp</span>
+            <h3>Bản ổn định 1.00.xx</h3>
+            <p>Các bản nhỏ cộng dần: sửa lỗi người dùng báo, ký số installer để hết cảnh báo "Unknown publisher", và tự mở lại sau khi cập nhật.</p>
+          </div>
+        </li>
+        <li class="milestone">
+          <span class="milestone-dot" aria-hidden="true"></span>
+          <div class="milestone-body">
+            <span class="milestone-tag">Đang cân nhắc</span>
+            <h3>Bản 2.00.00</h3>
+            <p>Thay đổi lớn: chuyển shell sang Tauri cho nhẹ hơn, đưa thêm tool sang Rust, và mở rộng phần dọn sang engine Rust.</p>
+          </div>
+        </li>
+      </ol>
+      <p class="launch-note">Bản beta đã phát hành trên GitHub. Các bản nhỏ tăng dần 1.00.01, 1.00.02…; thay đổi lớn mới lên 2.00.00.</p>
+    </section>
+
+    <section class="section shell" id="compare">
+      <div class="section-head">
+        <p class="eyebrow">Vì sao khác</p>
+        <h2>App dọn rác thường làm một việc. Clean Agentic làm hai.</h2>
+        <p>Phần quét file thì ai cũng giống nhau. Phần quyết định dọn cái gì, dọn đến đâu thì mới là chỗ khác biệt.</p>
+      </div>
+      <div class="compare-wrap">
+        <table class="compare-table">
+          <thead>
+            <tr>
+              <th scope="col">Tiêu chí</th>
+              <th scope="col">App dọn rác thường</th>
+              <th scope="col">Clean Agentic</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Cách dọn</th>
+              <td>Bấm một nút "Dọn", xóa hết mọi thứ tìm được</td>
+              <td>Nói với agent cần dọn gì, agent tìm rồi đề xuất</td>
+            </tr>
+            <tr>
+              <th scope="row">Giải thích</th>
+              <td>Chỉ có một con số tổng</td>
+              <td>Giải thích từng nhóm rác bằng ngôn ngữ bạn đang dùng</td>
+            </tr>
+            <tr>
+              <th scope="row">Tầm kiểm soát</th>
+              <td>Không có bước xem trước</td>
+              <td>Xem trước danh sách, chọn nhóm rồi mới dọn</td>
+            </tr>
+            <tr>
+              <th scope="row">Tài khoản</th>
+              <td>Phải đăng ký, phải đăng nhập</td>
+              <td>Không cần. Dùng API key của riêng bạn</td>
+            </tr>
+            <tr>
+              <th scope="row">Chi phí dùng AI</th>
+              <td>Bị gói thuê bao riêng của app</td>
+              <td>Dùng chung quota của nhà cung cấp AI bạn chọn</td>
+            </tr>
+            <tr>
+              <th scope="row">Dữ liệu của bạn</th>
+              <td>Không rõ app thu thập gì</td>
+              <td>Chỉ tên, dung lượng và đường dẫn gửi cho AI bạn chọn; không telemetry</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section shell" id="get">
+      <div class="download-card compact">
+        <h2>Còn thắc mắc gì nữa không?</h2>
+        <p>Tải về và thử trước. Nếu thấy chưa ổ, khoảng 200 MB và một API key là đủ để bắt đầu.</p>
+        <a class="btn primary big" href="https://github.com/thanhan19ig-a11y/clean-agentic-download/releases/latest/download/Clean-Agentic-Setup-1.00.00.exe">
+          <svg class="btn-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M3 5.6l7.6-1.05v7.25H3zM11.9 4.4L21 3.2v8.6h-9.1zM3 12.9h7.6v7.25L3 19.1zM11.9 12.9H21v8.9l-9.1-1.3z"/>
+          </svg>
+          Tải dành cho Windows
+        </a>
+        <p class="note">Miễn phí, giấy phép MIT. Không cần tài khoản.</p>
+      </div>
+    </section>
+  </main>
+
+  <a class="float-download" id="floatDownload" href="https://github.com/thanhan19ig-a11y/clean-agentic-download/releases/latest/download/Clean-Agentic-Setup-1.00.00.exe" aria-hidden="true" tabindex="-1">
+    <span class="float-download-icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v10"/><path d="M8 11l4 4 4-4"/><path d="M5 19h14"/></svg>
+    </span>
+    Tải về
+  </a>
+
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <div class="footer-brand">
+        <span class="brand">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 4.6L18.5 9l-4.6 1.9L12 15.5l-1.9-4.6L5.5 9l4.6-1.4L12 3z"/></svg>
+          </span>
+          <span class="brand-name">Clean Agentic</span>
+        </span>
+        <p>Dọn rác bằng AI agent, không cần bạn tự làm.</p>
+        <span class="version-badge">v1.00.00</span>
+      </div>
+      <div class="footer-col">
+        <h3>Sản phẩm</h3>
+        <a href="#features">Tính năng</a>
+        <a href="#product">Giao diện</a>
+        <a href="#how">Cách dùng</a>
+      </div>
+      <div class="footer-col">
+        <h3>Hỗ trợ</h3>
+        <a href="#security">Bảo mật</a>
+        <a href="#faq">Câu hỏi thường gặp</a>
+        <a href="#launch">Lộ trình ra mắt</a>
+      </div>
+      <div class="footer-col">
+        <h3>Pháp lý</h3>
+        <a href="privacy.html">Chính sách bảo mật</a>
+        <a href="#download">Tải về</a>
+      </div>
+    </div>
+    <div class="shell footer-bottom">
+      <span>© <span id="year">2026</span> Clean Agentic</span>
+      <span class="version-badge">v1.00.00</span>
+      <span>Trang giới thiệu · thông số lấy từ bản dựng thật</span>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
