@@ -1,7 +1,7 @@
 {
-  "version": "1.00.00",
-  "url": "https://github.com/thanhan19ig-a11y/clean-agentic-download/releases/latest/download/Clean-Agentic-Setup-1.00.00.exe",
-  "sha256": "29fa8f9db296ad2ea08d8f3d68a955d51d34856d9151d9dfd3172a1b298aa73a",
-  "size": 82218378,
-  "notes": "Bản beta 1.00.00: giao diện mới, lịch sử chat, thẻ tình trạng máy, 27 tool cho agent (10 tool chạy Rust), cập nhật trong app."
+    "version":  "1.00.01",
+    "url":  "https://github.com/thanhan19ig-a11y/clean-agentic-download/releases/latest/download/Clean-Agentic-Setup-1.00.01.exe",
+    "sha256":  "232f43b8a4f0f3a5b669c9abf2e16ae58d842faa4382d528f27dea5d72c166d3",
+    "size":  82265632,
+    "notes":  "Bản 1.00.01: obfuscate toàn bộ JavaScript trong app.asar, bật Electron Fuses, giữ nguyên 27 tool (10 tool Rust) và toàn bộ tính năng của 1.00.00."
 }
