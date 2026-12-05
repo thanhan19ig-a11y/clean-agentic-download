@@ -705,6 +705,12 @@ body.is-gliding .site-header{
 }
 
 .download-facts b{color:var(--text);font-weight:600;text-align:right}
+.older-label{margin:16px 0 8px;color:var(--muted);font-size:12px;font-weight:600;letter-spacing:.02em}
+.older-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.older-list li{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12.5px;border:1px dashed var(--line-soft);border-radius:var(--radius-sm);padding:7px 10px}
+.older-list a{color:var(--text);text-decoration:none;font-weight:600}
+.older-list a:hover{color:var(--accent)}
+.older-list span{color:var(--muted);font-size:11.5px}
 
 .float-download{
   position:fixed;
