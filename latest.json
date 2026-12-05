@@ -1,7 +1,7 @@
 {
-    "version":  "1.00.02",
-    "url":  "https://github.com/thanhan19ig-a11y/clean-agentic-download/releases/latest/download/Clean-Agentic-Setup-1.00.02.exe",
-    "sha256":  "cd943661a305528891fde47ff689d50b6761272d918d2608523e68d36973f66b",
-    "size":  82272518,
-    "notes":  "Bản 1.00.02: cảnh báo ổ gần đầy, đường dẫn bảo vệ, quét theo lịch kèm thông báo."
+    "version":  "1.00.03",
+    "url":  "https://github.com/thanhan19ig-a11y/clean-agentic-download/releases/latest/download/Clean-Agentic-Setup-1.00.03.exe",
+    "sha256":  "57703d1ec0e3220815f7bd6b374b1f5f347dfac0414223fb17737325c647d22a",
+    "size":  82274287,
+    "notes":  "Bản 1.00.03: sửa lỗi mục Đã dọn đã bị xoá khỏi Thùng rác vẫn hiện."
 }
