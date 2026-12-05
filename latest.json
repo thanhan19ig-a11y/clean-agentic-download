@@ -1,7 +1,7 @@
 {
-    "version":  "1.00.01",
-    "url":  "https://github.com/thanhan19ig-a11y/clean-agentic-download/releases/latest/download/Clean-Agentic-Setup-1.00.01.exe",
-    "sha256":  "232f43b8a4f0f3a5b669c9abf2e16ae58d842faa4382d528f27dea5d72c166d3",
-    "size":  82265632,
-    "notes":  "Bản 1.00.01: obfuscate toàn bộ JavaScript trong app.asar, bật Electron Fuses, giữ nguyên 27 tool (10 tool Rust) và toàn bộ tính năng của 1.00.00."
+    "version":  "1.00.02",
+    "url":  "https://github.com/thanhan19ig-a11y/clean-agentic-download/releases/latest/download/Clean-Agentic-Setup-1.00.02.exe",
+    "sha256":  "cd943661a305528891fde47ff689d50b6761272d918d2608523e68d36973f66b",
+    "size":  82272518,
+    "notes":  "Bản 1.00.02: cảnh báo ổ gần đầy, đường dẫn bảo vệ, quét theo lịch kèm thông báo."
 }
